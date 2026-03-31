@@ -12,6 +12,7 @@
 - 認証は **better-auth** で管理し、保護されたエンドポイントは `protectedProcedure` を使用する
 - 入力バリデーションは **Zod** スキーマで定義する
 - エラーレスポンスは oRPC の標準エラー型で統一する
+- AI 機能は **さくらのAI Engine** を使用する（さくらインターネットが提供する国産 AI API サービス）
 
 ---
 
@@ -311,6 +312,9 @@ type TaskCreateInput = {
 ---
 
 ### 3.5 AI チャット（AiChat）ルーター — `ai`
+
+> **利用 AI サービス:** [さくらのAI Engine](https://www.sakura.ad.jp/services/ai-engine/)  
+> サーバーサイド（`apps/server`）から API キーを使用してリクエストする。API キーは環境変数 `SAKURA_AI_ENGINE_API_KEY` で管理する。
 
 #### `ai.chat` — AI に送信してストリーミング応答
 
