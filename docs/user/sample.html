@@ -1,0 +1,733 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --nep-orange: #E8541A;
+  --nep-orange-light: #FF6B35;
+  --nep-dark: #1A1A2E;
+  --nep-mid: #2D2D4A;
+  --nep-accent: #F5C842;
+  --nep-green: #2ECC8A;
+  --nep-text: #E8E6F0;
+  --nep-muted: #8B89A0;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+.app {
+  font-family: var(--font-body);
+  background: var(--nep-dark);
+  color: var(--nep-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  background: rgba(26,26,46,0.95);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  color: var(--nep-text);
+}
+.logo span { color: var(--nep-orange); }
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 4px;
+}
+.nav-tab {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  color: var(--nep-muted);
+  background: transparent;
+  transition: all 0.2s;
+}
+.nav-tab.active {
+  background: var(--nep-orange);
+  color: #fff;
+}
+
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--nep-orange), var(--nep-accent));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 240px 1fr 320px;
+  flex: 1;
+  height: calc(100vh - 57px);
+  overflow: hidden;
+}
+
+.sidebar {
+  border-right: 1px solid rgba(255,255,255,0.07);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--nep-muted);
+  margin-bottom: 8px;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.plan-item:hover { background: rgba(255,255,255,0.05); }
+.plan-item.active { background: rgba(232,84,26,0.15); }
+
+.plan-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.plan-item-text { flex: 1; }
+.plan-item-name { font-size: 13px; font-weight: 500; color: var(--nep-text); }
+.plan-item-meta { font-size: 11px; color: var(--nep-muted); margin-top: 1px; }
+
+.plan-progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.plan-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.new-plan-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255,255,255,0.15);
+  background: transparent;
+  color: var(--nep-muted);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  width: 100%;
+  transition: all 0.2s;
+}
+.new-plan-btn:hover { border-color: var(--nep-orange); color: var(--nep-orange); }
+
+.plus-icon {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; line-height: 1;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.plan-header {
+  padding: 24px 28px 0;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plan-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--nep-text);
+  line-height: 1.2;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.status-active {
+  background: rgba(46,204,138,0.15);
+  color: var(--nep-green);
+  border: 1px solid rgba(46,204,138,0.3);
+}
+
+.plan-stats {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.stat-item { display: flex; flex-direction: column; gap: 2px; }
+.stat-label { font-size: 11px; color: var(--nep-muted); }
+.stat-value { font-size: 18px; font-weight: 700; font-family: var(--font-display); }
+.stat-value.orange { color: var(--nep-orange-light); }
+.stat-value.green { color: var(--nep-green); }
+.stat-value.yellow { color: var(--nep-accent); }
+
+.milestones-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 28px;
+}
+
+.milestones-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nep-text);
+}
+
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 3px;
+}
+.vt-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--nep-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: all 0.15s;
+}
+.vt-btn.active { background: rgba(255,255,255,0.1); color: var(--nep-text); }
+
+.milestone-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.milestone-card:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); }
+.milestone-card.completed { opacity: 0.6; }
+.milestone-card.active-ms {
+  border-color: rgba(232,84,26,0.4);
+  background: rgba(232,84,26,0.06);
+}
+
+.ms-accent {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+
+.ms-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ms-title { font-size: 14px; font-weight: 500; color: var(--nep-text); }
+.ms-date { font-size: 11px; color: var(--nep-muted); margin-top: 2px; }
+
+.ms-check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: transparent;
+}
+.ms-check.done {
+  background: var(--nep-green);
+  border-color: var(--nep-green);
+  color: #fff;
+}
+
+.tasks-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.task-mini-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--nep-muted);
+}
+.task-mini-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.task-done { text-decoration: line-through; opacity: 0.5; }
+
+.ai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(245,200,66,0.12);
+  color: var(--nep-accent);
+  border: 1px solid rgba(245,200,66,0.25);
+  margin-top: 8px;
+}
+.ai-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--nep-accent);
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.right-panel {
+  border-left: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ai-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(245,200,66,0.15);
+  border: 1.5px solid rgba(245,200,66,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.ai-name { font-size: 13px; font-weight: 500; color: var(--nep-text); }
+.ai-status { font-size: 11px; color: var(--nep-accent); }
+
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.msg.ai {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--nep-text);
+  align-self: flex-start;
+  border-radius: 4px 14px 14px 14px;
+}
+.msg.user {
+  background: rgba(232,84,26,0.2);
+  border: 1px solid rgba(232,84,26,0.3);
+  color: var(--nep-text);
+  align-self: flex-end;
+  border-radius: 14px 4px 14px 14px;
+}
+
+.msg-time {
+  font-size: 10px;
+  color: var(--nep-muted);
+  margin-top: 3px;
+}
+
+.ai-action-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: var(--nep-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+.chip:hover { border-color: var(--nep-orange); color: var(--nep-orange); }
+
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.chat-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--nep-text);
+  font-family: var(--font-body);
+}
+.chat-input::placeholder { color: var(--nep-muted); }
+.send-btn {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--nep-orange);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.send-btn:hover { background: var(--nep-orange-light); }
+
+.overall-progress {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.op-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--nep-muted);
+  margin-bottom: 8px;
+}
+.op-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.op-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--nep-orange), var(--nep-accent));
+  border-radius: 4px;
+  width: 62%;
+}
+
+.streak-widget {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.streak-title { font-size: 12px; color: var(--nep-muted); margin-bottom: 10px; }
+.streak-dots {
+  display: flex;
+  gap: 6px;
+}
+.streak-day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.streak-circle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+.streak-circle.done { background: var(--nep-orange); color: #fff; }
+.streak-circle.today { background: rgba(232,84,26,0.2); border: 2px solid var(--nep-orange); color: var(--nep-orange-light); }
+.streak-circle.empty { background: rgba(255,255,255,0.05); color: var(--nep-muted); }
+.streak-label { font-size: 9px; color: var(--nep-muted); }
+</style>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">never<span>.</span>ending<span>plan</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active">dashboard</button>
+      <button class="nav-tab">timeline</button>
+      <button class="nav-tab">insights</button>
+    </div>
+    <div class="avatar">K</div>
+  </div>
+
+  <div class="main">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="sidebar-section-label">my plans</div>
+        <div class="plan-item active">
+          <div class="plan-dot" style="background: var(--nep-orange);"></div>
+          <div class="plan-item-text">
+            <div class="plan-item-name">海外移住</div>
+            <div class="plan-item-meta">3 / 8 マイルストーン</div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width: 38%; background: var(--nep-orange);"></div></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-dot" style="background: var(--nep-green);"></div>
+          <div class="plan-item-text">
+            <div class="plan-item-name">スタートアップ立上げ</div>
+            <div class="plan-item-meta">6 / 12 マイルストーン</div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width: 62%; background: var(--nep-green);"></div></div>
+          </div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-dot" style="background: var(--nep-accent);"></div>
+          <div class="plan-item-text">
+            <div class="plan-item-name">英語 TOEIC 900点</div>
+            <div class="plan-item-meta">2 / 6 マイルストーン</div>
+            <div class="plan-progress-bar"><div class="plan-progress-fill" style="width: 20%; background: var(--nep-accent);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="new-plan-btn">
+        <div class="plus-icon">+</div>
+        新しい計画を始める
+      </button>
+    </div>
+
+    <!-- Center: Plan detail -->
+    <div class="center">
+      <div class="plan-header">
+        <div class="plan-title-row">
+          <div class="plan-title">海外移住プロジェクト</div>
+          <div class="status-badge status-active">進行中</div>
+        </div>
+        <div class="plan-stats">
+          <div class="stat-item">
+            <span class="stat-label">進捗</span>
+            <span class="stat-value orange">38%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">完了タスク</span>
+            <span class="stat-value green">14</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">次の期日</span>
+            <span class="stat-value yellow">7日後</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">継続日数</span>
+            <span class="stat-value" style="color: var(--nep-text);">12日</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="milestones-area">
+        <div class="milestones-header">
+          <div class="section-title">マイルストーン</div>
+          <div class="view-toggle">
+            <button class="vt-btn active">≡</button>
+            <button class="vt-btn">⊞</button>
+          </div>
+        </div>
+
+        <div class="milestone-card completed">
+          <div class="ms-accent" style="background: var(--nep-green);"></div>
+          <div class="ms-top">
+            <div>
+              <div class="ms-title">移住先の候補リストアップ</div>
+              <div class="ms-date">完了: 2025年12月10日</div>
+            </div>
+            <div class="ms-check done">✓</div>
+          </div>
+          <div class="tasks-mini">
+            <div class="task-mini-row"><div class="task-mini-dot" style="background: var(--nep-green);"></div><span class="task-done">候補国を5カ国選定</span></div>
+            <div class="task-mini-row"><div class="task-mini-dot" style="background: var(--nep-green);"></div><span class="task-done">生活費・ビザ条件を比較</span></div>
+          </div>
+        </div>
+
+        <div class="milestone-card completed">
+          <div class="ms-accent" style="background: var(--nep-green);"></div>
+          <div class="ms-top">
+            <div>
+              <div class="ms-title">財務計画の策定</div>
+              <div class="ms-date">完了: 2026年1月20日</div>
+            </div>
+            <div class="ms-check done">✓</div>
+          </div>
+        </div>
+
+        <div class="milestone-card active-ms">
+          <div class="ms-accent" style="background: var(--nep-orange);"></div>
+          <div class="ms-top">
+            <div>
+              <div class="ms-title">ビザ申請書類の準備</div>
+              <div class="ms-date">期日: 2026年4月7日（残り7日）</div>
+            </div>
+            <div class="ms-check"></div>
+          </div>
+          <div class="tasks-mini">
+            <div class="task-mini-row"><div class="task-mini-dot" style="background: var(--nep-green);"></div><span class="task-done">パスポート有効期限を確認</span></div>
+            <div class="task-mini-row"><div class="task-mini-dot" style="background: var(--nep-orange);"></div><span>銀行残高証明書の取得</span></div>
+            <div class="task-mini-row"><div class="task-mini-dot" style="background: rgba(255,255,255,0.2);"></div><span style="color: var(--nep-muted);">犯罪経歴証明書の手配</span></div>
+          </div>
+          <div class="ai-tag"><div class="ai-dot"></div>AIが期日リスクを検出中</div>
+        </div>
+
+        <div class="milestone-card">
+          <div class="ms-accent" style="background: rgba(255,255,255,0.15);"></div>
+          <div class="ms-top">
+            <div>
+              <div class="ms-title">現地アパート契約</div>
+              <div class="ms-date">予定: 2026年5月〜</div>
+            </div>
+            <div class="ms-check"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right: AI Panel -->
+    <div class="right-panel">
+      <div class="overall-progress">
+        <div class="op-label"><span>全体進捗</span><span>62%</span></div>
+        <div class="op-bar"><div class="op-fill"></div></div>
+      </div>
+
+      <div class="streak-widget">
+        <div class="streak-title">今週のアクティビティ</div>
+        <div class="streak-dots">
+          <div class="streak-day"><div class="streak-circle done">月</div><div class="streak-label">✓</div></div>
+          <div class="streak-day"><div class="streak-circle done">火</div><div class="streak-label">✓</div></div>
+          <div class="streak-day"><div class="streak-circle done">水</div><div class="streak-label">✓</div></div>
+          <div class="streak-day"><div class="streak-circle done">木</div><div class="streak-label">✓</div></div>
+          <div class="streak-day"><div class="streak-circle today">金</div><div class="streak-label">今日</div></div>
+          <div class="streak-day"><div class="streak-circle empty">土</div><div class="streak-label">–</div></div>
+          <div class="streak-day"><div class="streak-circle empty">日</div><div class="streak-label">–</div></div>
+        </div>
+      </div>
+
+      <div class="ai-header">
+        <div class="ai-avatar">✦</div>
+        <div>
+          <div class="ai-name">AI パートナー</div>
+          <div class="ai-status">あなたの計画を監視中</div>
+        </div>
+      </div>
+
+      <div class="chat-area">
+        <div>
+          <div class="msg ai">
+            「銀行残高証明書の取得」がまだ未完了ですね。ビザ申請まで7日です。今日中に銀行に連絡することをおすすめします。
+          </div>
+          <div class="msg-time">今日 09:14</div>
+          <div class="ai-action-chips">
+            <button class="chip" onclick="sendPrompt('銀行残高証明書の取得方法を教えて')">取得方法を確認 ↗</button>
+            <button class="chip">完了にする</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="msg user">
+            犯罪経歴証明書ってどこで取れるの？
+          </div>
+          <div class="msg-time" style="text-align: right;">今日 09:32</div>
+        </div>
+
+        <div>
+          <div class="msg ai">
+            日本では法務局で取得できます。オンライン申請も可能です。通常3〜5営業日かかるので、今日申請すれば期日に間に合います。申請手順をタスクに追加しますか？
+          </div>
+          <div class="msg-time">今日 09:32</div>
+          <div class="ai-action-chips">
+            <button class="chip" onclick="sendPrompt('犯罪経歴証明書の申請タスクをビザ準備のマイルストーンに追加して')">タスクに追加 ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="chat-input-wrap">
+          <input class="chat-input" type="text" placeholder="AIに相談する..." />
+          <button class="send-btn">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
